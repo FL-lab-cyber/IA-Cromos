@@ -102,6 +102,7 @@
     <button onclick="mostrar('trocas')">🔄 Simulador</button>
   </nav>
 
+  <!-- Avaliar carta section -->
   <section id="avaliar" class="page active">
     <div class="grid">
       <div class="card" id="formCard">
@@ -154,6 +155,7 @@
     </div>
   </section>
 
+  <!-- Preços reais section -->
   <section id="precos" class="page">
     <div class="grid">
       <div class="card">
@@ -191,6 +193,7 @@
     </div>
   </section>
 
+  <!-- Coleção section -->
   <section id="colecao" class="page">
     <div class="card">
       <h2>🎒 Minha coleção</h2>
@@ -202,20 +205,16 @@
     </div>
   </section>
 
+  <!-- Top cartas section -->
   <section id="top" class="page">
     <div class="card">
-      <h2>🏆 Top cartas exemplo</h2>
-      <table>
-        <tr><th>#</th><th>Carta</th><th>Valor estimado</th></tr>
-        <tr><td>1</td><td>Messi Legend</td><td>120 €</td></tr>
-        <tr><td>2</td><td>Ronaldo Legend</td><td>110 €</td></tr>
-        <tr><td>3</td><td>Yamal Gold</td><td>35 €</td></tr>
-        <tr><td>4</td><td>Haaland Gold</td><td>28 €</td></tr>
-        <tr><td>5</td><td>Mbappé Silver</td><td>18 €</td></tr>
-      </table>
+      <h2>🏆 Top cartas na tua coleção</h2>
+      <p class="small">Esta lista atualiza-se automaticamente com base na tua coleção.</p>
+      <div id="listaTop"></div>
     </div>
   </section>
 
+  <!-- Simulador de trocas section -->
   <section id="trocas" class="page">
     <div class="grid">
       <div class="card">
@@ -238,6 +237,7 @@
 <script>
 let ultimaCarta = null;
 
+// Tabelas para fama, raridade por texto e coleções fortes.
 const estrelas = {
   "messi": 7, "ronaldo": 7, "cristiano ronaldo": 7,
   "yamal": 6.5, "lamine yamal": 6.5,
@@ -272,6 +272,7 @@ const colecoesFortes = {
   "panini": 1.25, "topps": 1.25
 };
 
+// Alguns valores fixos conhecidos. Para melhorar a precisão, podes atualizá-los manualmente.
 const valoresFixos = {
   "messi legend": 120,
   "ronaldo legend": 110,
@@ -300,12 +301,19 @@ document.getElementById("imagem").addEventListener("change", function () {
   reader.readAsDataURL(file);
 });
 
+/**
+ * Mostra a página solicitada e atualiza coleções ou top quando necessário.
+ */
 function mostrar(pagina) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById(pagina).classList.add("active");
   if (pagina === "colecao") atualizarColecao();
+  if (pagina === "top") atualizarTop();
 }
 
+/**
+ * Procura um valor numa base de dados de nomes chave, devolvendo um valor por defeito se não encontrar.
+ */
 function encontrarValor(texto, baseDados, valorDefault) {
   texto = texto.toLowerCase();
   for (let chave in baseDados) {
@@ -314,6 +322,9 @@ function encontrarValor(texto, baseDados, valorDefault) {
   return valorDefault;
 }
 
+/**
+ * Adiciona um efeito visual ao cartão dependendo da raridade.
+ */
 function efeitoRaridade() {
   const raridade = Number(document.getElementById("raridade").value);
   const card = document.getElementById("formCard");
@@ -322,20 +333,20 @@ function efeitoRaridade() {
   else if (raridade >= 5) card.classList.add("gold");
 }
 
+/**
+ * Estima o valor de uma carta com base num texto simples (nome do jogador e raridade).
+ * Devolve um objeto com nome, valor e método de avaliação.
+ */
 function calcularValorCartaPorTexto(texto) {
   const original = texto.trim();
   const t = original.toLowerCase();
-
   if (valoresFixos[t]) {
     return { nome: original, valor: valoresFixos[t], metodo: "base de dados" };
   }
-
   const fama = encontrarValor(t, estrelas, 2.2);
   const raridade = encontrarValor(t, raridadesTexto, 1);
   const colecao = encontrarValor(t, colecoesFortes, 1);
-
   const valor = 0.55 * fama * raridade * colecao;
-
   return {
     nome: original,
     valor: Number(valor.toFixed(2)),
@@ -343,34 +354,33 @@ function calcularValorCartaPorTexto(texto) {
   };
 }
 
+/**
+ * Avalia a carta usando a fórmula interna da IA e mostra o resultado.
+ */
 function avaliar() {
   const jogador = document.getElementById("jogador").value.trim();
   const colecao = document.getElementById("colecaoInput").value.trim();
   const raridade = Number(document.getElementById("raridade").value);
   const estado = Number(document.getElementById("estado").value);
   const serie = Number(document.getElementById("serie").value);
-
   if (!jogador || !colecao) {
     document.getElementById("resultado").innerHTML = "⚠️ Preenche o jogador e a coleção.";
     return;
   }
-
   const fama = encontrarValor(jogador, estrelas, 2.2);
   const forcaColecao = encontrarValor(colecao, colecoesFortes, 1);
   let preco = 0.55 * raridade * estado * serie * fama * forcaColecao;
+  // Adicionamos um fator aleatório suave para não ser sempre o mesmo valor.
   preco *= 0.92 + Math.random() * 0.18;
-
   const minimo = Math.max(0.2, preco * 0.72).toFixed(2);
   const medio = preco.toFixed(2);
   const maximo = (preco * 1.45).toFixed(2);
   const score = Math.min(100, Math.round((raridade * fama * estado * serie * forcaColecao) * 5));
-
   const titulo = score < 35 ? "🟢 Carta comum" : score < 65 ? "🟡 Carta interessante" : score < 85 ? "🟠 Carta forte" : "🔥 Carta quente";
   const conselho = score < 35 ? "Boa para trocar ou guardar." : score < 65 ? "Tem bom potencial de troca." : score < 85 ? "Pode valer a pena guardar ou vender." : "Carta com grande potencial.";
-
   const pesquisa = encodeURIComponent(jogador + " " + colecao + " card sticker");
+  // Guarda a última carta avaliada para poder ser adicionada à coleção.
   ultimaCarta = { jogador, colecao, preco: Number(medio), score };
-
   document.getElementById("resultado").innerHTML = `
     <div class="tag">${titulo}</div>
     <div class="tag">Score IA: ${score}/100</div>
@@ -388,6 +398,9 @@ function avaliar() {
     </div>`;
 }
 
+/**
+ * Abre novas abas com pesquisas no eBay, Cardmarket, Vinted e OLX.
+ */
 function abrirPesquisas() {
   const texto = document.getElementById("pesquisaReal").value.trim();
   if (!texto) return alert("Escreve primeiro o nome da carta.");
@@ -398,15 +411,16 @@ function abrirPesquisas() {
   window.open(`https://www.olx.pt/d/anuncios/q-${q}/`, "_blank");
 }
 
+/**
+ * Calcula o preço justo com base em preços reais fornecidos pelo utilizador.
+ */
 function calcularPrecoReal() {
   const valores = ["p1","p2","p3","p4","p5"].map(id => Number(document.getElementById(id).value)).filter(v => v > 0);
   const estado = Number(document.getElementById("estadoReal").value);
-
   if (valores.length < 3) {
     document.getElementById("resultadoReal").innerHTML = "⚠️ Coloca pelo menos 3 preços reais.";
     return;
   }
-
   valores.sort((a,b) => a-b);
   const minimo = valores[0];
   const maximo = valores[valores.length-1];
@@ -416,7 +430,6 @@ function calcularPrecoReal() {
   const comprarAbaixo = precoJusto * 0.85;
   let confianca = 95 - ((maximo - minimo) / media) * 45;
   confianca = Math.max(45, Math.min(95, Math.round(confianca)));
-
   document.getElementById("resultadoReal").innerHTML = `
     <div class="tag">Confiança: ${confianca}%</div>
     <p>Preço justo estimado:</p>
@@ -432,46 +445,42 @@ function calcularPrecoReal() {
     </p>`;
 }
 
+/**
+ * Analisa se a troca compensa comparando valores estimados das cartas.
+ */
 function simularTrocaPorNomes() {
   const douLinhas = document.getElementById("douNomes").value.split("\n").map(x => x.trim()).filter(Boolean);
   const receboLinhas = document.getElementById("receboNomes").value.split("\n").map(x => x.trim()).filter(Boolean);
-
   if (douLinhas.length === 0 || receboLinhas.length === 0) {
     document.getElementById("resultadoTroca").innerHTML = "<p>⚠️ Escreve pelo menos uma carta em cada lado.</p>";
     return;
   }
-
   const douCartas = douLinhas.map(calcularValorCartaPorTexto);
   const receboCartas = receboLinhas.map(calcularValorCartaPorTexto);
-
   const totalDou = douCartas.reduce((s,c) => s + c.valor, 0);
   const totalRecebo = receboCartas.reduce((s,c) => s + c.valor, 0);
   const dif = totalRecebo - totalDou;
-
   let veredito = "";
   if (dif > 3) veredito = `✅ Boa troca! Ganhas cerca de ${dif.toFixed(2)} €.`;
   else if (dif >= -3) veredito = "⚖️ Troca equilibrada.";
   else veredito = `❌ Má troca. Perdes cerca de ${Math.abs(dif).toFixed(2)} €.`;
-
   function tabela(cartas) {
     return cartas.map(c => `<tr><td>${c.nome}</td><td>${c.valor.toFixed(2)} €</td><td>${c.metodo}</td></tr>`).join("");
   }
-
   document.getElementById("resultadoTroca").innerHTML = `
     <h3>${veredito}</h3>
     <div class="tag">Dou: ${totalDou.toFixed(2)} €</div>
     <div class="tag">Recebo: ${totalRecebo.toFixed(2)} €</div>
-
     <h4>Cartas que dou</h4>
     <table><tr><th>Carta</th><th>Valor</th><th>Método</th></tr>${tabela(douCartas)}</table>
-
     <h4>Cartas que recebo</h4>
     <table><tr><th>Carta</th><th>Valor</th><th>Método</th></tr>${tabela(receboCartas)}</table>
-
-    <p class="small">Dica: escreve sempre jogador + raridade, por exemplo: “Yamal Gold” ou “Messi Silver”.</p>
-  `;
+    <p class="small">Dica: escreve sempre jogador + raridade, por exemplo: “Yamal Gold” ou “Messi Silver”.</p>`;
 }
 
+/**
+ * Adiciona a última carta avaliada à coleção e guarda no localStorage.
+ */
 function adicionarColecao() {
   if (!ultimaCarta) return;
   const colecao = JSON.parse(localStorage.getItem("colecaoCartas")) || [];
@@ -480,26 +489,25 @@ function adicionarColecao() {
   alert("Carta adicionada à coleção!");
 }
 
+/**
+ * Atualiza a visualização da coleção, calculando o valor total e o nível.
+ */
 function atualizarColecao() {
   const colecao = JSON.parse(localStorage.getItem("colecaoCartas")) || [];
   const lista = document.getElementById("listaColecao");
-
   if (colecao.length === 0) {
     lista.innerHTML = "<p>Ainda não tens cartas guardadas.</p>";
     document.getElementById("valorTotal").innerText = "0 €";
     document.getElementById("nivelColecionador").innerText = "Nível: Iniciante";
     return;
   }
-
   const total = colecao.reduce((s,c) => s + c.preco, 0);
   document.getElementById("valorTotal").innerText = total.toFixed(2) + " €";
-
   let nivel = "🥉 Colecionador Bronze";
   if (total > 50) nivel = "🥈 Colecionador Prata";
   if (total > 150) nivel = "🥇 Colecionador Ouro";
   if (total > 500) nivel = "👑 Mestre Colecionador";
   document.getElementById("nivelColecionador").innerText = "Nível: " + nivel;
-
   lista.innerHTML = `
     <table>
       <tr><th>Jogador</th><th>Coleção</th><th>Valor</th><th>Score</th></tr>
@@ -507,10 +515,33 @@ function atualizarColecao() {
     </table>`;
 }
 
+/**
+ * Atualiza a lista Top com as cartas mais valiosas da coleção.
+ */
+function atualizarTop() {
+  const colecao = JSON.parse(localStorage.getItem("colecaoCartas")) || [];
+  if (colecao.length === 0) {
+    document.getElementById("listaTop").innerHTML = "<p>A tua coleção está vazia.</p>";
+    return;
+  }
+  // Ordena por preço descrescente e cria a tabela de top
+  const top = [...colecao].sort((a,b) => b.preco - a.preco);
+  let html = `<table><tr><th>#</th><th>Jogador</th><th>Coleção</th><th>Valor</th><th>Score</th></tr>`;
+  top.forEach((c, i) => {
+    html += `<tr><td>${i + 1}</td><td>${c.jogador}</td><td>${c.colecao}</td><td>${c.preco.toFixed(2)} €</td><td>${c.score}/100</td></tr>`;
+  });
+  html += '</table>';
+  document.getElementById("listaTop").innerHTML = html;
+}
+
+/**
+ * Limpa toda a coleção do localStorage.
+ */
 function limparColecao() {
   if (confirm("Queres mesmo apagar a coleção?")) {
     localStorage.removeItem("colecaoCartas");
     atualizarColecao();
+    atualizarTop();
   }
 }
 </script>
