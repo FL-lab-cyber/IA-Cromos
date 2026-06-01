@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CartaCerta AI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #2563eb, transparent 30%),
+        radial-gradient(circle at bottom right, #9333ea, transparent 30%),
+        #020617;
+      color: white;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .app {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin: 0;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 25px;
+      padding: 25px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      backdrop-filter: blur(15px);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #e2e8f0;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      border: none;
+      font-size: 16px;
+    }
+
+    input, select {
+      background: #020617;
+      color: white;
+      border: 1px solid #334155;
+    }
+
+    button {
+      margin-top: 25px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.03);
+    }
+
+    .preview {
+      margin-top: 15px;
+      width: 100%;
+      height: 260px;
+      border: 2px dashed #475569;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #020617;
+    }
+
+    .price {
+      font-size: 52px;
+      font-weight: bold;
+      color: #facc15;
+      margin: 15px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin: 5px;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .scorebar {
+      height: 18px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .scorefill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+      transition: width 0.6s;
+    }
+
+    .explain {
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+
+    .small {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="hero">
+      <h1>🃏 CartaCerta AI</h1>
+      <p>Avaliador inteligente de cartas e stickers de coleção</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>📸 Dados da carta</h2>
+
+        <label>Fotografia da carta</label>
+        <input type="file" id="imagem" accept="image/*">
+
+        <div class="preview" id="preview">
+          Carrega uma imagem da tua carta
+        </div>
+
+        <label>Jogador</label>
+        <input id="jogador" placeholder="Ex: Messi, Ronaldo, Yamal, Haaland">
+
+        <label>Coleção</label>
+        <input id="colecao" placeholder="Ex: Mundial 2026, F1 Turbo Attax">
+
+        <label>Raridade</label>
+        <select id="raridade">
+          <option value="1">Normal</option>
+          <option value="2">Bronze</option>
+          <option value="3">Silver / Prata</option>
+          <option value="5">Gold / Ouro</option>
+          <option value="8">Legend</option>
+          <option value="10">Extra Sticker Especial</option>
+          <option value="14">Super Rara / Limitada</option>
+        </select>
+
+        <label>Estado</label>
+        <select id="estado">
+          <option value="1">Perfeita</option>
+          <option value="0.85">Muito boa</option>
+          <option value="0.65">Usada</option>
+          <option value="0.45">Riscada</option>
+          <option value="0.30">Dobrada</option>
+        </select>
+
+        <label>Tem número de série?</label>
+        <select id="serie">
+          <option value="1">Não</option>
+          <option value="1.6">Sim</option>
+        </select>
+
+        <button onclick="avaliar()">Avaliar com IA</button>
+      </div>
+
+      <div class="card">
+        <h2>🤖 Resultado da IA</h2>
+
+        <div id="resultado">
+          Preenche os dados e carrega em avaliar.
+        </div>
+
+        <p class="small">
+          Esta IA usa uma fórmula inteligente com raridade, estado, fama do jogador,
+          coleção e potencial de procura. Ainda não consulta preços reais da internet.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const estrelas = {
+      "messi": 7,
+      "ronaldo": 7,
+      "cristiano ronaldo": 7,
+      "yamal": 6.5,
+      "lamine yamal": 6.5,
+      "haaland": 6,
+      "mbappe": 6,
+      "mbappé": 6,
+      "vinicius": 5.5,
+      "vini": 5.5,
+      "bellingham": 5.5,
+      "neymar": 5,
+      "modric": 5,
+      "salah": 5,
+      "lewandowski": 4.5,
+      "diogo costa": 4,
+      "vitinha": 4,
+      "gyokeres": 4,
+      "gyökeres": 4
+    };
+
+    const colecoesFortes = {
+      "mundial": 1.6,
+      "world cup": 1.6,
+      "champions": 1.4,
+      "euro": 1.35,
+      "f1": 1.35,
+      "turbo attax": 1.35,
+      "panini": 1.25,
+      "topps": 1.25
+    };
+
+    const imagemInput = document.getElementById("imagem");
+    const preview = document.getElementById("preview");
+
+    imagemInput.addEventListener("change", function () {
+      const file = this.files[0];
+
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = function (e) {
+        preview.innerHTML = `<img src="${e.target.result}" alt="Carta carregada">`;
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    function encontrarValor(texto, baseDados, valorDefault) {
+      texto = texto.toLowerCase();
+
+      for (let chave in baseDados) {
+        if (texto.includes(chave)) {
+          return baseDados[chave];
+        }
+      }
+
+      return valorDefault;
+    }
+
+    function avaliar() {
+      const jogador = document.getElementById("jogador").value.trim();
+      const colecao = document.getElementById("colecao").value.trim();
+      const raridade = Number(document.getElementById("raridade").value);
+      const estado = Number(document.getElementById("estado").value);
+      const serie = Number(document.getElementById("serie").value);
+
+      if (!jogador || !colecao) {
+        document.getElementById("resultado").innerHTML = "⚠️ Preenche o jogador e a coleção.";
+        return;
+      }
+
+      const fama = encontrarValor(jogador, estrelas, 2.2);
+      const forcaColecao = encontrarValor(colecao, colecoesFortes, 1);
+
+      let preco = 0.55 * raridade * estado * serie * fama * forcaColecao;
+
+      const aleatorioInteligente = 0.92 + Math.random() * 0.18;
+      preco = preco * aleatorioInteligente;
+
+      const minimo = Math.max(0.2, preco * 0.72).toFixed(2);
+      const medio = preco.toFixed(2);
+      const maximo = (preco * 1.45).toFixed(2);
+
+      const score = Math.min(100, Math.round((raridade * fama * estado * serie * forcaColecao) * 5));
+
+      let decisao = "";
+      let emoji = "";
+
+      if (score < 35) {
+        decisao = "Carta comum. Talvez seja melhor trocar ou guardar.";
+        emoji = "🟢";
+      } else if (score < 65) {
+        decisao = "Carta interessante. Pode ter bom valor para troca.";
+        emoji = "🟡";
+      } else if (score < 85) {
+        decisao = "Carta forte. Pode valer a pena vender ou guardar.";
+        emoji = "🟠";
+      } else {
+        decisao = "Carta muito forte! Pode ser rara e com boa procura.";
+        emoji = "🔴";
+      }
+
+      document.getElementById("resultado").innerHTML = `
+        <div class="tag">${emoji} Score IA: ${score}/100</div>
+        <div class="tag">Fama: ${fama}/7</div>
+        <div class="tag">Coleção: x${forcaColecao}</div>
+
+        <p class="explain">Valor médio estimado:</p>
+        <div class="price">${medio} €</div>
+
+        <p>
+          Intervalo provável:<br>
+          <strong>${minimo} € – ${maximo} €</strong>
+        </p>
+
+        <div class="scorebar">
+          <div class="scorefill" style="width:${score}%"></div>
+        </div>
+
+        <p class="explain">
+          <strong>Análise:</strong><br>
+          A IA avaliou a carta de <strong>${jogador}</strong>, da coleção
+          <strong>${colecao}</strong>, combinando raridade, estado, fama do jogador,
+          força da coleção e existência de número de série.
+        </p>
+
+        <p class="explain">
+          💡 <strong>Conselho:</strong> ${decisao}
+        </p>
+      `;
+    }
+  </script>
+</body>
+</html>
