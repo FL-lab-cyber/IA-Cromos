@@ -45,19 +45,13 @@
     input, select, textarea, button {
       width: 100%; padding: 13px; border-radius: 14px; border: none; font-size: 16px;
     }
-    input, select, textarea {
-      background: #020617; color: white; border: 1px solid #334155;
-    }
+    input, select, textarea { background: #020617; color: white; border: 1px solid #334155; }
     textarea { min-height: 120px; resize: vertical; }
     button.main {
-      margin-top: 22px;
-      background: linear-gradient(135deg,#22c55e,#16a34a);
-      color: white; font-weight: bold; cursor: pointer;
+      margin-top: 22px; background: linear-gradient(135deg,#22c55e,#16a34a); color: white; font-weight: bold; cursor: pointer;
     }
     button.blue {
-      margin-top: 12px;
-      background: linear-gradient(135deg,#2563eb,#1d4ed8);
-      color: white; font-weight: bold; cursor: pointer;
+      margin-top: 12px; background: linear-gradient(135deg,#2563eb,#1d4ed8); color: white; font-weight: bold; cursor: pointer;
     }
     button.danger { background: #dc2626; color: white; margin-top: 10px; }
     .preview {
@@ -65,79 +59,32 @@
       border-radius: 20px; display: flex; align-items: center; justify-content: center;
       overflow: hidden; color: #94a3b8; text-align: center;
     }
-    .preview img {
-      width: 100%; height: 100%; object-fit: contain; background: #020617;
-    }
+    .preview img { width: 100%; height: 100%; object-fit: contain; background: #020617; }
     .price {
       font-size: 52px; color: #facc15; font-weight: bold; margin: 15px 0;
     }
     .tag {
-      display: inline-block;
-      padding: 8px 12px;
-      border-radius: 999px;
-      margin: 5px 5px 5px 0;
-      background: #1e293b;
-      color: #cbd5e1;
-      font-size: 14px;
+      display: inline-block; padding: 8px 12px; border-radius: 999px; margin: 5px 5px 5px 0;
+      background: #1e293b; color: #cbd5e1; font-size: 14px;
     }
     .gold { box-shadow: 0 0 30px rgba(250,204,21,.7); border-color: #facc15; }
     .legend { box-shadow: 0 0 35px rgba(168,85,247,.9); border-color: #a855f7; }
-    .scorebar {
-      height: 18px;
-      background: #1e293b;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-    .scorefill {
-      height: 100%;
-      background: linear-gradient(90deg,#22c55e,#facc15,#ef4444);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 15px;
-    }
-    th, td {
-      padding: 12px;
-      border-bottom: 1px solid #334155;
-      text-align: left;
-    }
+    .scorebar { height: 18px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .scorefill { height: 100%; background: linear-gradient(90deg,#22c55e,#facc15,#ef4444); }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { padding: 12px; border-bottom: 1px solid #334155; text-align: left; }
     th { color: #facc15; }
-    .bigNumber {
-      font-size: 42px;
-      font-weight: bold;
-      color: #22c55e;
-    }
-    .small {
-      color: #94a3b8;
-      font-size: 13px;
-      margin-top: 15px;
-      line-height: 1.5;
-    }
+    .bigNumber { font-size: 42px; font-weight: bold; color: #22c55e; }
+    .small { color: #94a3b8; font-size: 13px; margin-top: 15px; line-height: 1.5; }
     .links a {
-      display: inline-block;
-      margin: 8px 8px 0 0;
-      padding: 10px 14px;
-      background: #2563eb;
-      color: white;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: bold;
+      display: inline-block; margin: 8px 8px 0 0; padding: 10px 14px;
+      background: #2563eb; color: white; border-radius: 999px; text-decoration: none; font-weight: bold;
     }
     .warning {
-      background: rgba(250,204,21,.12);
-      border: 1px solid rgba(250,204,21,.45);
-      padding: 14px;
-      border-radius: 16px;
-      color: #fde68a;
-      margin-top: 15px;
-      line-height: 1.5;
+      background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45);
+      padding: 14px; border-radius: 16px; color: #fde68a; margin-top: 15px; line-height: 1.5;
     }
-    @media(max-width:850px) {
-      .grid { grid-template-columns: 1fr; }
-      h1 { font-size: 36px; }
-    }
+    @media(max-width:850px){ .grid{grid-template-columns:1fr;} h1{font-size:36px;} }
   </style>
 </head>
 
@@ -171,23 +118,11 @@
         <input id="jogador" placeholder="Ex: Messi, Ronaldo, Yamal">
 
         <label>Coleção</label>
-        <!-- O campo de coleção actualiza as categorias -->
         <input id="colecaoInput" placeholder="Ex: Mundial 2026, F1 Turbo Attax" oninput="atualizarCategorias()">
 
-        <!-- Campo de categoria, povoado dinamicamente -->
+        <!-- Categoria (unificada com raridade) -->
         <label>Categoria</label>
         <select id="categoria"></select>
-
-        <label>Raridade</label>
-        <select id="raridade" onchange="efeitoRaridade()">
-          <option value="1">Normal</option>
-          <option value="2">Bronze</option>
-          <option value="3">Silver / Prata</option>
-          <option value="5">Gold / Ouro</option>
-          <option value="8">Legend</option>
-          <option value="10">Extra Sticker Especial</option>
-          <option value="14">Super Rara / Limitada</option>
-        </select>
 
         <label>Estado</label>
         <select id="estado">
@@ -296,7 +231,7 @@
 <script>
 let ultimaCarta = null;
 
-// Tabelas para fama, raridade por texto e coleções fortes.
+// Tabelas de fama e raridade por texto (valores aproximados).
 const estrelas = {
   "messi": 7, "ronaldo": 7, "cristiano ronaldo": 7,
   "yamal": 6.5, "lamine yamal": 6.5,
@@ -310,57 +245,89 @@ const estrelas = {
 };
 
 const raridadesTexto = {
-  "normal": 1,
-  "bronze": 2,
-  "silver": 3,
-  "prata": 3,
-  "gold": 5,
-  "ouro": 5,
-  "legend": 8,
-  "lendaria": 8,
-  "lendária": 8,
-  "extra": 10,
-  "especial": 10,
-  "limitada": 14,
-  "limitado": 14
+  // Raridades clássicas
+  "normal": 1, "bronze": 2, "silver": 3, "prata": 3,
+  "gold": 5, "ouro": 5, "legend": 8,
+  "lendaria": 8, "lendária": 8, "extra": 10,
+  "especial": 10, "limitada": 14, "limitado": 14,
+  // Categorias da colecção Turbo Attax
+  "strategy cards": 1,
+  "team cards": 1,
+  "epic moments": 3,
+  "pole position": 3,
+  "track profiles": 3,
+  "sprint superstars": 4,
+  "national pride": 4,
+  "psa": 2,
+  "f2 teams": 2,
+  "f2 podium perfections": 3,
+  "f3 teams": 2,
+  "f3 ones to watch": 3,
+  "stars of tomorrow": 4,
+  "rainmaster": 5,
+  "meme mayhem": 2,
+  "rookie rising": 4,
+  "victory lap": 3,
+  "pit stops": 2,
+  "f2 logo": 2,
+  "champions": 3,
+  "topps awards": 3,
+  "constructor kings": 4,
+  "f1 75 years logo": 4,
+  "icons of the grid": 5,
+  "diamond pull": 6,
+  "podium power": 7,
+  "supernova": 7,
+  "100 club": 8,
+  "mega tin exclusives": 9,
+  "limited editions": 10,
+  "monster box exclusives": 9,
+  "black edge": 9
 };
 
+// Factor extra para algumas coleções mais populares (opcional)
 const colecoesFortes = {
-  "mundial": 1.6, "world cup": 1.6, "champions": 1.45,
-  "euro": 1.35, "f1": 1.35, "turbo attax": 1.35,
+  "mundial": 1.6, "world cup": 1.6,
+  "champions": 1.45, "euro": 1.35,
+  "f1": 1.35, "turbo attax": 1.35,
   "panini": 1.25, "topps": 1.25
 };
 
-// Alguns valores fixos conhecidos. Para melhorar a precisão, podes actualizá-los.
+// Valores fixos para cartas muito específicas (podem ser ajustados)
 const valoresFixos = {
-  "messi legend": 120,
-  "ronaldo legend": 110,
-  "cristiano ronaldo legend": 110,
-  "yamal gold": 35,
-  "lamine yamal gold": 35,
-  "haaland gold": 28,
-  "mbappe silver": 18,
-  "mbappé silver": 18,
-  "messi silver": 12,
-  "ronaldo bronze": 4,
-  "caicedo gold": 7,
-  "moises caicedo gold": 7,
-  "moisés caicedo gold": 7,
-  "gakpo gold": 6,
-  "cody gakpo gold": 6
+  "messi legend": 120, "ronaldo legend": 110, "cristiano ronaldo legend": 110,
+  "yamal gold": 35, "lamine yamal gold": 35,
+  "haaland gold": 28, "mbappe silver": 18, "mbappé silver": 18,
+  "messi silver": 12, "ronaldo bronze": 4,
+  "caicedo gold": 7, "moises caicedo gold": 7, "moisés caicedo gold": 7,
+  "gakpo gold": 6, "cody gakpo gold": 6
 };
 
-// Categorias por coleção (minúsculas para comparação)
+// Lista de categorias específicas da colecção F1 Turbo Attax 2025
+const f1TurboAttax2025Categorias = [
+  "Strategy Cards","Team Cards","Epic Moments","Pole Position","Track Profiles",
+  "Sprint Superstars","National Pride","PSA","F2 Teams","F2 Podium Perfections",
+  "F3 Teams","F3 Ones to Watch","Stars of Tomorrow","Rainmaster","Meme Mayhem",
+  "Rookie Rising","Victory Lap","Pit Stops","F2 Logo","Champions","Topps Awards",
+  "Constructor Kings","F1 75 Years Logo","Icons of the Grid","Diamond Pull",
+  "Podium Power","Supernova","100 Club","Mega Tin Exclusives",
+  "Limited Editions","Monster Box Exclusives","Black Edge"
+];
+
+// Dicionário de colecções com sinónimos para F1 Turbo Attax 2025
 const categoriasColecoes = {
-  "f1 turbo attax 2025": [
-    "Strategy Cards","Team Cards","Epic Moments","Pole Position","Track Profiles",
-    "Sprint Superstars","National Pride","PSA","F2 Teams","F2 Podium Perfections",
-    "F3 Teams","F3 Ones to Watch","Stars of Tomorrow","Rainmaster","Meme Mayhem",
-    "Rookie Rising","Victory Lap","Pit Stops","F2 Logo","Champions","Topps Awards",
-    "Constructor Kings","F1 75 Years Logo","Icons of the Grid","Diamond Pull",
-    "Podium Power","Supernova","100 Club","Mega Tin Exclusives","Limited Editions",
-    "Monster Box Exclusives","Black Edge"
-  ]
+  "f1 turbo attax 2025": f1TurboAttax2025Categorias,
+  "f1 turbo attack 2025": f1TurboAttax2025Categorias,
+  "f1 turbo attaque 2025": f1TurboAttax2025Categorias,
+  "f1 turbo ataque 2025": f1TurboAttax2025Categorias,
+  "turbo attax 2025": f1TurboAttax2025Categorias,
+  "turbo attack 2025": f1TurboAttax2025Categorias,
+  "turbo attaque 2025": f1TurboAttax2025Categorias,
+  "turbo ataque 2025": f1TurboAttax2025Categorias,
+  "turbo attax": f1TurboAttax2025Categorias,
+  "turbo attack": f1TurboAttax2025Categorias,
+  "turbo attaque": f1TurboAttax2025Categorias,
+  "turbo ataque": f1TurboAttax2025Categorias
 };
 
 // Categorias padrão quando a coleção não é reconhecida
@@ -369,19 +336,13 @@ const categoriasPadrao = [
   "Legend","Extra Sticker Especial","Super Rara / Limitada"
 ];
 
-/**
- * Actualiza a lista de categorias com base no nome da coleção.
- */
+// Preenche o select "categoria" consoante a coleção (inclui sinónimos)
 function atualizarCategorias() {
   const select = document.getElementById("categoria");
   if (!select) return;
-  const colecaoInputElem = document.getElementById("colecaoInput");
-  let nomeColecao = "";
-  if (colecaoInputElem) {
-    nomeColecao = colecaoInputElem.value.trim().toLowerCase();
-  }
+  const nomeColecao = (document.getElementById("colecaoInput").value || "").trim().toLowerCase();
   let lista = categoriasPadrao;
-  if (nomeColecao && categoriasColecoes[nomeColecao]) {
+  if (categoriasColecoes[nomeColecao]) {
     lista = categoriasColecoes[nomeColecao];
   }
   // Limpa e repovoa as opções
@@ -392,35 +353,22 @@ function atualizarCategorias() {
     opt.textContent = cat;
     select.appendChild(opt);
   });
+  // Atualiza o estilo conforme a raridade da categoria escolhida
+  efeitoRaridade();
 }
 
-// Preenche categorias por defeito quando a página carrega
+// Ao carregar a página, preencher as categorias padrão
 document.addEventListener("DOMContentLoaded", atualizarCategorias);
 
-document.getElementById("imagem").addEventListener("change", function () {
-  const file = this.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    document.getElementById("preview").innerHTML =
-      `<img src="${e.target.result}" alt="Carta carregada">`;
-  };
-  reader.readAsDataURL(file);
-});
-
-/**
- * Mostra a página solicitada e actualiza coleções ou top quando necessário.
- */
+// Mostra a página seleccionada
 function mostrar(pagina) {
   document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
   document.getElementById(pagina).classList.add("active");
   if (pagina === "colecao") atualizarColecao();
-  if (pagina === "top") actualizarTop();
+  if (pagina === "top") atualizarTop();
 }
 
-/**
- * Procura um valor numa base de dados e devolve valor por defeito se não encontrar.
- */
+// Procura um valor numa base de dados; devolve o valor por defeito se não encontrar
 function encontrarValor(texto, baseDados, valorDefault) {
   texto = texto.toLowerCase();
   for (let chave in baseDados) {
@@ -429,20 +377,17 @@ function encontrarValor(texto, baseDados, valorDefault) {
   return valorDefault;
 }
 
-/**
- * Efeito visual conforme a raridade.
- */
+// Atualiza o aspecto do cartão consoante a raridade derivada da categoria
 function efeitoRaridade() {
-  const raridade = Number(document.getElementById("raridade").value);
+  const tipoSelecionado = (document.getElementById("categoria").value || "").toLowerCase();
+  const raridade = encontrarValor(tipoSelecionado, raridadesTexto, 1);
   const card = document.getElementById("formCard");
   card.classList.remove("gold","legend");
   if (raridade >= 8) card.classList.add("legend");
   else if (raridade >= 5) card.classList.add("gold");
 }
 
-/**
- * Estima o valor de uma carta a partir do texto (nome, raridade).
- */
+// Estima o valor de uma carta a partir do texto (nome do jogador e raridade/categoria)
 function calcularValorCartaPorTexto(texto) {
   const original = texto.trim();
   const t = original.toLowerCase();
@@ -454,48 +399,36 @@ function calcularValorCartaPorTexto(texto) {
   const colecao = encontrarValor(t, colecoesFortes, 1);
   const valor = 0.55 * fama * raridade * colecao;
   return {
-    nome: original,
-    valor: Number(valor.toFixed(2)),
-    metodo: "estimativa IA"
+    nome: original, valor: Number(valor.toFixed(2)), metodo: "estimativa IA"
   };
 }
 
-/**
- * Avalia a carta e mostra o resultado.
- */
+// Avalia a carta seleccionada
 function avaliar() {
   const jogador = document.getElementById("jogador").value.trim();
   const colecao = document.getElementById("colecaoInput").value.trim();
-  const raridade = Number(document.getElementById("raridade").value);
+  const tipoSelecionado = (document.getElementById("categoria").value || "").toLowerCase();
+  const raridadeVal = encontrarValor(tipoSelecionado, raridadesTexto, 1);
   const estado = Number(document.getElementById("estado").value);
   const serie = Number(document.getElementById("serie").value);
   if (!jogador || !colecao) {
-    document.getElementById("resultado").innerHTML =
-      "⚠️ Preenche o jogador e a coleção.";
+    document.getElementById("resultado").innerHTML = "⚠️ Preenche o jogador e a coleção.";
     return;
   }
   const fama = encontrarValor(jogador, estrelas, 2.2);
   const forcaColecao = encontrarValor(colecao, colecoesFortes, 1);
-  let preco = 0.55 * raridade * estado * serie * fama * forcaColecao;
-  // Fator aleatório suave para não ser sempre igual
+  let preco = 0.55 * raridadeVal * estado * serie * fama * forcaColecao;
   preco *= 0.92 + Math.random() * 0.18;
-  // Ajuste para dar ~98% do valor calculado
-  preco *= 0.98;
+  preco *= 0.98; // ajuste para ~98%
   const minimo = Math.max(0.2, preco * 0.72).toFixed(2);
   const medio = preco.toFixed(2);
   const maximo = (preco * 1.45).toFixed(2);
-  const score = Math.min(100,
-    Math.round((raridade * fama * estado * serie * forcaColecao) * 5)
-  );
-  const titulo =
-    score < 35 ? "🟢 Carta comum" :
-    score < 65 ? "🟡 Carta interessante" :
-    score < 85 ? "🟠 Carta forte" : "🔥 Carta quente";
-  const conselho =
-    score < 35 ? "Boa para trocar ou guardar." :
-    score < 65 ? "Tem bom potencial de troca." :
-    score < 85 ? "Pode valer a pena guardar ou vender." :
-    "Carta com grande potencial.";
+  const score = Math.min(100, Math.round((raridadeVal * fama * estado * serie * forcaColecao) * 5));
+  const titulo = score < 35 ? "🟢 Carta comum" : score < 65 ? "🟡 Carta interessante" : score < 85 ? "🟠 Carta forte" : "🔥 Carta quente";
+  const conselho = score < 35 ? "Boa para trocar ou guardar." :
+                   score < 65 ? "Tem bom potencial de troca." :
+                   score < 85 ? "Pode valer a pena guardar ou vender." :
+                                "Carta com grande potencial.";
   const pesquisa = encodeURIComponent(jogador + " " + colecao + " card sticker");
   ultimaCarta = { jogador, colecao, preco: Number(medio), score };
   document.getElementById("resultado").innerHTML = `
@@ -504,9 +437,7 @@ function avaliar() {
     <p>Valor médio estimado:</p>
     <div class="price">${medio} €</div>
     <p><strong>Intervalo provável:</strong><br>${minimo} € – ${maximo} €</p>
-    <div class="scorebar">
-      <div class="scorefill" style="width:${score}%"></div>
-    </div>
+    <div class="scorebar"><div class="scorefill" style="width:${score}%"></div></div>
     <p>💡 <strong>Conselho:</strong> ${conselho}</p>
     <button class="main" onclick="adicionarColecao()">➕ Adicionar à coleção</button>
     <div class="links">
@@ -514,19 +445,13 @@ function avaliar() {
       <a target="_blank" href="https://www.cardmarket.com/en/search?searchString=${pesquisa}">Cardmarket</a>
       <a target="_blank" href="https://www.vinted.pt/catalog?search_text=${pesquisa}">Vinted</a>
       <a target="_blank" href="https://www.olx.pt/d/anuncios/q-${pesquisa}/">OLX</a>
-    </div>
-  `;
+    </div>`;
 }
 
-/**
- * Abre pesquisas nos sites de vendas.
- */
+// Abre pesquisas nos sites listados
 function abrirPesquisas() {
   const texto = document.getElementById("pesquisaReal").value.trim();
-  if (!texto) {
-    alert("Escreve primeiro o nome da carta.");
-    return;
-  }
+  if (!texto) return alert("Escreve primeiro o nome da carta.");
   const q = encodeURIComponent(texto + " card sticker");
   window.open(`https://www.ebay.com/sch/i.html?_nkw=${q}`, "_blank");
   window.open(`https://www.cardmarket.com/en/search?searchString=${q}`, "_blank");
@@ -534,23 +459,18 @@ function abrirPesquisas() {
   window.open(`https://www.olx.pt/d/anuncios/q-${q}/`, "_blank");
 }
 
-/**
- * Calcula o preço justo com base nos preços reais inseridos.
- */
+// Calcula o preço justo com base nos preços reais inseridos
 function calcularPrecoReal() {
-  const valores = ["p1","p2","p3","p4","p5"]
-    .map(id => Number(document.getElementById(id).value))
-    .filter(v => v > 0);
+  const valores = ["p1","p2","p3","p4","p5"].map(id => Number(document.getElementById(id).value)).filter(v => v > 0);
   const estado = Number(document.getElementById("estadoReal").value);
   if (valores.length < 3) {
-    document.getElementById("resultadoReal").innerHTML =
-      "⚠️ Coloca pelo menos 3 preços reais.";
+    document.getElementById("resultadoReal").innerHTML = "⚠️ Coloca pelo menos 3 preços reais.";
     return;
   }
   valores.sort((a,b) => a-b);
   const minimo = valores[0];
   const maximo = valores[valores.length-1];
-  const media = valores.reduce((a,b) => a + b, 0) / valores.length;
+  const media = valores.reduce((a,b)=>a+b,0) / valores.length;
   const precoJusto = media * estado;
   const venderAcima = precoJusto * 1.15;
   const comprarAbaixo = precoJusto * 0.85;
@@ -568,25 +488,19 @@ function calcularPrecoReal() {
     <p>
       🟢 Comprar abaixo de <strong>${comprarAbaixo.toFixed(2)} €</strong><br>
       🔴 Vender acima de <strong>${venderAcima.toFixed(2)} €</strong>
-    </p>
-  `;
+    </p>`;
 }
 
-/**
- * Analisa a troca comparando as cartas pelo nome.
- */
+// Analisa trocas comparando cartas por nome
 function simularTrocaPorNomes() {
-  const douLinhas = document.getElementById("douNomes").value
-    .split("\n").map(x => x.trim()).filter(Boolean);
-  const receboLinhas = document.getElementById("receboNomes").value
-    .split("\n").map(x => x.trim()).filter(Boolean);
-  if (douLinhas.length === 0 || receboLinhas.length === 0) {
-    document.getElementById("resultadoTroca").innerHTML =
-      "<p>⚠️ Escreve pelo menos uma carta em cada lado.</p>";
+  const dou = document.getElementById("douNomes").value.split("\n").map(x => x.trim()).filter(Boolean);
+  const recebo = document.getElementById("receboNomes").value.split("\n").map(x => x.trim()).filter(Boolean);
+  if (dou.length === 0 || recebo.length === 0) {
+    document.getElementById("resultadoTroca").innerHTML = "<p>⚠️ Escreve pelo menos uma carta em cada lado.</p>";
     return;
   }
-  const douCartas = douLinhas.map(calcularValorCartaPorTexto);
-  const receboCartas = receboLinhas.map(calcularValorCartaPorTexto);
+  const douCartas = dou.map(calcularValorCartaPorTexto);
+  const receboCartas = recebo.map(calcularValorCartaPorTexto);
   const totalDou = douCartas.reduce((s,c) => s + c.valor, 0);
   const totalRecebo = receboCartas.reduce((s,c) => s + c.valor, 0);
   const dif = totalRecebo - totalDou;
@@ -595,9 +509,7 @@ function simularTrocaPorNomes() {
   else if (dif >= -3) veredito = "⚖️ Troca equilibrada.";
   else veredito = `❌ Má troca. Perdes cerca de ${Math.abs(dif).toFixed(2)} €.`;
   function tabela(cartas) {
-    return cartas.map(c =>
-      `<tr><td>${c.nome}</td><td>${c.valor.toFixed(2)} €</td><td>${c.metodo}</td></tr>`
-    ).join("");
+    return cartas.map(c => `<tr><td>${c.nome}</td><td>${c.valor.toFixed(2)} €</td><td>${c.metodo}</td></tr>`).join("");
   }
   document.getElementById("resultadoTroca").innerHTML = `
     <h3>${veredito}</h3>
@@ -607,13 +519,10 @@ function simularTrocaPorNomes() {
     <table><tr><th>Carta</th><th>Valor</th><th>Método</th></tr>${tabela(douCartas)}</table>
     <h4>Cartas que recebo</h4>
     <table><tr><th>Carta</th><th>Valor</th><th>Método</th></tr>${tabela(receboCartas)}</table>
-    <p class="small">Dica: escreve sempre jogador + raridade, por exemplo: “Yamal Gold” ou “Messi Silver”.</p>
-  `;
+    <p class="small">Dica: escreve sempre jogador + raridade, por exemplo: “Yamal Gold” ou “Messi Silver”.</p>`;
 }
 
-/**
- * Adiciona a última carta avaliada à coleção.
- */
+// Guarda a carta avaliada na coleção
 function adicionarColecao() {
   if (!ultimaCarta) return;
   const colecao = JSON.parse(localStorage.getItem("colecaoCartas")) || [];
@@ -622,9 +531,7 @@ function adicionarColecao() {
   alert("Carta adicionada à coleção!");
 }
 
-/**
- * Actualiza a colecção (valor total e nível).
- */
+// Atualiza a coleção na UI
 function atualizarColecao() {
   const colecao = JSON.parse(localStorage.getItem("colecaoCartas")) || [];
   const lista = document.getElementById("listaColecao");
@@ -643,20 +550,13 @@ function atualizarColecao() {
   document.getElementById("nivelColecionador").innerText = "Nível: " + nivel;
   lista.innerHTML = `
     <table>
-      <tr>
-        <th>Jogador</th><th>Coleção</th><th>Valor</th><th>Score</th>
-      </tr>
-      ${colecao.map(c =>
-        `<tr><td>${c.jogador}</td><td>${c.colecao}</td><td>${c.preco.toFixed(2)} €</td><td>${c.score}/100</td></tr>`
-      ).join("")}
-    </table>
-  `;
+      <tr><th>Jogador</th><th>Coleção</th><th>Valor</th><th>Score</th></tr>
+      ${colecao.map(c => `<tr><td>${c.jogador}</td><td>${c.colecao}</td><td>${c.preco.toFixed(2)} €</td><td>${c.score}/100</td></tr>`).join("")}
+    </table>`;
 }
 
-/**
- * Actualiza a lista Top com as cartas mais valiosas da coleção.
- */
-function actualizarTop() {
+// Atualiza a lista Top
+function atualizarTop() {
   const colecao = JSON.parse(localStorage.getItem("colecaoCartas")) || [];
   if (colecao.length === 0) {
     document.getElementById("listaTop").innerHTML = "<p>A tua coleção está vazia.</p>";
@@ -671,14 +571,12 @@ function actualizarTop() {
   document.getElementById("listaTop").innerHTML = html;
 }
 
-/**
- * Remove todas as cartas da colecção.
- */
+// Apaga toda a coleção
 function limparColecao() {
   if (confirm("Queres mesmo apagar a coleção?")) {
     localStorage.removeItem("colecaoCartas");
-    actualizarTop();
     atualizarColecao();
+    atualizarTop();
   }
 }
 </script>
